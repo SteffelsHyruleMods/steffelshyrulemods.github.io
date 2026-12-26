@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SteffelsHyruleMods – Zelda Modding &amp; Custom Content</title>
+  <title>SteffelMods – Zelda Modding Hub</title>
   <style>
     :root {
-      --bg-dark: #06120c;
-      --card-bg: rgba(8, 24, 16, 0.78);
+      --bg-dark: #04110a;
+      --card-bg: rgba(7, 24, 15, 0.78);
       --gold-light: #fff3b8;
       --gold-main: #d4af37;
-      --gold-dark: #9c7615;
-      --emerald-glow: #2ecc71;
+      --emerald-bright: #34eb77;
+      --emerald-mid: #16a34a;
+      --emerald-dark: #0a3d20;
       --sheikah-cyan: #38e8ff;
-      --text-main: #eef5f0;
-      --text-muted: #bdd1c5;
+      --text-main: #eef7f1;
+      --text-muted: #b8d1c2;
     }
 
     * {
@@ -31,10 +32,10 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      /* Deutlich sichtbarer Hintergrund mit sanftem Verlauf für optimale Lesbarkeit */
       background-image:
-        linear-gradient(180deg, rgba(6, 18, 12, 0.28) 0%, rgba(6, 18, 12, 0.62) 50%, rgba(5, 14, 9, 0.90) 100%),
-        url("168256-344760-344759_rc.jpg");
+        radial-gradient(circle at 50% 15%, rgba(52, 235, 119, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(4, 17, 10, 0.28) 0%, rgba(4, 17, 10, 0.62) 55%, rgba(4, 14, 8, 0.92) 100%),
+        url("./168256-344760-344759_rc.jpg");
       background-position: center top;
       background-attachment: fixed;
       background-size: cover;
@@ -45,122 +46,79 @@
       display: flex;
       justify-content: center;
       gap: 28px;
-      padding: 16px 20px;
-      background: rgba(5, 15, 10, 0.78);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 15px 20px;
+      background: rgba(4, 15, 9, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(52, 235, 119, 0.32);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       transition: color 0.2s ease;
+      cursor: pointer;
     }
 
     nav a:hover {
-      color: var(--gold-main);
+      color: var(--emerald-bright);
     }
 
     header {
       text-align: center;
-      padding: 75px 20px 55px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      background: radial-gradient(circle at center, rgba(6, 18, 12, 0.35) 0%, transparent 75%);
+      padding: 70px 20px 50px;
+      border-bottom: 1px solid rgba(52, 235, 119, 0.28);
     }
 
     .crest {
       color: var(--gold-main);
       font-size: 1.4rem;
-      letter-spacing: 6px;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      letter-spacing: 8px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 14px rgba(52, 235, 119, 0.5), 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     h1 {
-      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
-      font-weight: 800;
-      letter-spacing: 4px;
+      font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 5px;
       text-transform: uppercase;
-      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+      background: linear-gradient(180deg, #e8ffef 0%, #52ff94 42%, #19b357 75%, #d4af37 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.95));
+      filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 22px rgba(52, 235, 119, 0.28));
     }
 
     .subtitle {
       margin-top: 12px;
-      color: #f0f7f2;
+      color: #e4f5ea;
       font-size: 1.12rem;
-      letter-spacing: 1px;
-      max-width: 700px;
+      letter-spacing: 0.8px;
+      max-width: 720px;
       margin-left: auto;
       margin-right: auto;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
-    .games-showcase {
-      max-width: 1050px;
-      margin: 34px auto 0;
-      background: rgba(6, 19, 12, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 14px;
-      padding: 22px 24px;
-    }
-
-    .games-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold-main);
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .games-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .game-pill {
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(13, 38, 25, 0.88);
-      border: 1px solid rgba(46, 204, 113, 0.38);
-      color: #b7f5cf;
-      transition: all 0.2s ease;
-    }
-
-    .game-pill:hover {
-      border-color: var(--gold-main);
-      color: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
     main {
-      max-width: 1050px;
+      max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 50px 20px;
+      padding: 45px 20px 65px;
       flex: 1;
     }
 
     .section-title {
-      color: var(--gold-main);
-      font-size: 1.5rem;
+      color: var(--emerald-bright);
+      font-size: 1.45rem;
       letter-spacing: 1px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -169,21 +127,75 @@
 
     .section-title::before {
       content: "◆";
-      color: var(--emerald-glow);
+      color: var(--gold-main);
       font-size: 1.1rem;
     }
 
+    /* Spiele-Auswahl Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+      margin-bottom: 55px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(52, 235, 119, 0.32);
+      border-radius: 10px;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald-bright);
+      background: rgba(13, 44, 27, 0.88);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 15px rgba(52, 235, 119, 0.25);
+    }
+
+    .game-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #e9fff1;
+    }
+
+    .game-info span {
+      font-size: 0.76rem;
+      color: #8bc4a2;
+    }
+
+    .game-arrow {
+      color: var(--gold-main);
+      font-weight: 800;
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .game-card:hover .game-arrow {
+      transform: translateX(4px);
+      color: var(--emerald-bright);
+    }
+
+    /* Mod-Karten */
     .mods-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 24px;
-      margin-bottom: 55px;
+      margin-bottom: 50px;
     }
 
     .mod-card {
       background: var(--card-bg);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      border: 1px solid rgba(52, 235, 119, 0.3);
       border-radius: 12px;
       padding: 26px;
       display: flex;
@@ -194,8 +206,8 @@
 
     .mod-card:hover {
       transform: translateY(-5px);
-      border-color: var(--gold-main);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(46, 204, 113, 0.22);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(52, 235, 119, 0.22);
     }
 
     .mod-tag {
@@ -211,40 +223,91 @@
     .mod-card h3 {
       color: var(--gold-light);
       margin-bottom: 10px;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
     }
 
     .mod-card p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 22px;
     }
 
-    .btn-gold {
+    .btn-green {
       display: inline-block;
       text-align: center;
-      padding: 10px 20px;
-      background: linear-gradient(135deg, #e2c044, #b5891e);
-      color: #07130d;
+      padding: 11px 20px;
+      background: linear-gradient(135deg, #34eb77, #169c47);
+      color: #031208;
       font-weight: 800;
       text-decoration: none;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.9rem;
       letter-spacing: 0.5px;
+      border: none;
+      cursor: pointer;
       transition: filter 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-gold:hover {
+    .btn-green:hover {
       filter: brightness(1.1);
       transform: scale(1.02);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      margin-bottom: 28px;
+      background: rgba(8, 28, 17, 0.88);
+      border: 1px solid var(--emerald-bright);
+      color: var(--emerald-bright);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--emerald-bright);
+      color: #031208;
+    }
+
+    .game-banner {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 32px;
+    }
+
+    .game-banner .era-label {
+      color: var(--gold-main);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .game-banner h2 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: #e8ffef;
+      margin: 6px 0 10px;
+    }
+
+    .game-banner p {
+      color: var(--text-muted);
+      max-width: 750px;
     }
 
     .about-box {
       background: var(--card-bg);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(46, 204, 113, 0.35);
+      border: 1px solid rgba(52, 235, 119, 0.3);
       border-radius: 12px;
-      padding: 28px;
+      padding: 26px;
     }
 
     .about-box p {
@@ -252,12 +315,16 @@
       font-size: 0.98rem;
     }
 
+    .hidden {
+      display: none;
+    }
+
     footer {
       text-align: center;
-      padding: 28px 20px;
-      background: rgba(5, 14, 9, 0.9);
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
-      color: #88a694;
+      padding: 26px 20px;
+      background: rgba(4, 14, 8, 0.92);
+      border-top: 1px solid rgba(52, 235, 119, 0.25);
+      color: #82a38f;
       font-size: 0.85rem;
     }
   </style>
@@ -265,82 +332,51 @@
 <body>
 
   <nav>
-    <a href="#games">Spiele</a>
-    <a href="#mods">Mods</a>
-    <a href="#about">Über mich</a>
+    <a onclick="showHome()">Alle Spiele</a>
+    <a onclick="showHome('highlights')">Top Mods</a>
+    <a onclick="showHome('about')">Über mich</a>
     <a href="https://github.com" target="_blank">GitHub</a>
   </nav>
 
-  <header id="games">
+  <header>
     <div class="crest">▲ &nbsp; ▲ ▲</div>
-    <h1>SteffelsHyruleMods</h1>
-    <p class="subtitle">Hochwertige Mods, Texturen &amp; Erweiterungen für die gesamte The Legend of Zelda-Reihe</p>
-
-    <div class="games-showcase">
-      <div class="games-label">Unterstützte Zelda-Titel (alle Generationen)</div>
-      <div class="games-grid">
-        <span class="game-pill">The Legend of Zelda (1986)</span>
-        <span class="game-pill">Zelda II: The Adventure of Link</span>
-        <span class="game-pill">A Link to the Past</span>
-        <span class="game-pill">Link’s Awakening</span>
-        <span class="game-pill">Ocarina of Time</span>
-        <span class="game-pill">Majora’s Mask</span>
-        <span class="game-pill">Oracle of Seasons</span>
-        <span class="game-pill">Oracle of Ages</span>
-        <span class="game-pill">Four Swords</span>
-        <span class="game-pill">The Wind Waker</span>
-        <span class="game-pill">Four Swords Adventures</span>
-        <span class="game-pill">The Minish Cap</span>
-        <span class="game-pill">Twilight Princess</span>
-        <span class="game-pill">Phantom Hourglass</span>
-        <span class="game-pill">Spirit Tracks</span>
-        <span class="game-pill">Skyward Sword</span>
-        <span class="game-pill">A Link Between Worlds</span>
-        <span class="game-pill">Tri Force Heroes</span>
-        <span class="game-pill">Breath of the Wild</span>
-        <span class="game-pill">Tears of the Kingdom</span>
-        <span class="game-pill">Echoes of Wisdom</span>
-      </div>
-    </div>
+    <h1>SteffelMods</h1>
+    <p class="subtitle">Custom Mods, HD-Texturen &amp; Gameplay-Erweiterungen für jedes Spiel der The Legend of Zelda-Reihe</p>
   </header>
 
   <main>
-    <h2 class="section-title" id="mods">Aktuelle Mods &amp; Projekte</h2>
+    <!-- STARTSEITE: ALLE ZELDA SPIELE -->
+    <div id="home-view">
+      <h2 class="section-title">Wähle ein Zelda-Spiel für seine Mods</h2>
+      <div class="games-grid" id="games-list"></div>
 
-    <div class="mods-grid">
-      <div class="mod-card">
-        <div>
-          <span class="mod-tag">In Entwicklung</span>
-          <h3>Projekt #1 – Rüstungen &amp; Waffen</h3>
-          <p>Individuelle Texturen, überarbeitete Details und neue Ausrüstung für deine Reise durch Hyrule.</p>
+      <h2 class="section-title" id="highlights">Neueste Projekte &amp; Ankündigungen</h2>
+      <div class="mods-grid">
+        <div class="mod-card">
+          <div>
+            <span class="mod-tag">In Arbeit</span>
+            <h3>Hyrule Overhaul Pack</h3>
+            <p>Überarbeitete Rüstungs-Texturen, schärfere Waffen-Details und frische Effekte.</p>
+          </div>
+          <button class="btn-green" onclick="openGame('botw')">Zu Breath of the Wild →</button>
         </div>
-        <a href="#mods" class="btn-gold">Bald verfügbar</a>
-      </div>
 
-      <div class="mod-card">
-        <div>
-          <span class="mod-tag">Geplant</span>
-          <h3>Projekt #2 – Welt &amp; Atmosphäre</h3>
-          <p>Visuelle Verbesserungen und Gameplay-Anpassungen für ein noch intensiveres Abenteuer.</p>
+        <div class="mod-card">
+          <div>
+            <span class="mod-tag">In Arbeit</span>
+            <h3>Classic Era HD-Texturen</h3>
+            <p>Moderne Textur-Upgrades und Custom-Skins für die beliebtesten 3D-Klassiker.</p>
+          </div>
+          <button class="btn-green" onclick="openGame('oot')">Zu Ocarina of Time →</button>
         </div>
-        <a href="#mods" class="btn-gold">Details folgen</a>
-      </div>
 
-      <div class="mod-card">
-        <div>
-          <span class="mod-tag">Community</span>
-          <h3>Projekt #3 – Custom Tweaks</h3>
-          <p>Nützliche Qualitäts-Verbesserungen und eigene Ideen – sauber getestet und bereit zum Download.</p>
+        <div class="mod-card">
+          <div>
+            <span class="mod-tag">Geplant</span>
+            <h3>Tears of the Kingdom Tweaks</h3>
+            <p>Neue Ausrüstung, visuelle Verbesserungen und Gameplay-Anpassungen.</p>
+          </div>
+          <button class="btn-green" onclick="openGame('totk')">Zu Tears of the Kingdom →</button>
         </div>
-        <a href="#mods" class="btn-gold">In Planung</a>
       </div>
-    </div>
-
-    <h2 class="section-title" id="about">Über SteffelsHyruleMods</h2>
-    <div class="about-box">
-      <p>
-        Willkommen auf meiner offiziellen Modding-Seite! Hier entstehen Mods, HD-Texturen und Gameplay-Erweiterungen quer durch alle Epochen von <strong>The Legend of Zelda</strong> – von den Retro-Klassikern bis zu modernen Open-World-Abenteuern. Alle fertigen Releases werden hier direkt mit Anleitung und Download bereitgestellt.
-      </p>
-    </div>
-  </main>
 
