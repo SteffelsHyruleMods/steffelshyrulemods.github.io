@@ -3,20 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SteffelMods – Zelda Modding Hub</title>
+  <title>SteffelMods – Zelda Mods</title>
   <style>
     :root {
-      --bg-base: #04110a;
-      --card-bg: rgba(7, 23, 15, 0.78);
-      --gold-light: #fff3b8;
-      --gold-main: #d4af37;
-      --emerald-bright: #34eb77;
-      --sheikah-cyan: #38e8ff;
-      --text-main: #eef7f1;
-      --text-muted: #bdd4c6;
-      --theme-tint-top: rgba(4, 22, 13, 0.24);
-      --theme-tint-mid: rgba(4, 18, 11, 0.62);
-      --theme-glow: rgba(52, 235, 119, 0.22);
+      --bg-dark: #090a09;
+      --gold-text: #e2be53;
+      --gold-bright: #f5d36c;
+      --gold-btn: #ebd058;
+      --gold-btn-hover: #f7df74;
+      --emerald-accent: #38d977;
+      --text-light: #e5e5e0;
+      --text-muted: #9e9e96;
+      --border-subtle: rgba(226, 190, 83, 0.22);
     }
 
     * {
@@ -26,10 +24,10 @@
     }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
+      background-color: var(--bg-dark);
+      color: var(--text-light);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -37,298 +35,331 @@
       overflow-x: hidden;
     }
 
-    /* Gestochen scharfe 4K-Hintergrund-Ebene mit dynamischem Spiel-Farbverlauf */
-    .bg-layer {
+    /* Dezentes Hyrule-Bild + edles Sonau-Ringmuster wie auf Profi-Zelda-Mod-Seiten */
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url("./168256-344760-344759_rc.jpg");
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.14;
+      filter: contrast(1.15) saturate(1.1);
+      transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    .bg-pattern {
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-image: url("./168256-344760-344759_rc.jpg");
-      background-position: center top;
-      background-size: cover;
-      background-repeat: no-repeat;
-      filter: contrast(1.14) saturate(1.22) brightness(1.04);
-      transform: scale(1.01);
-      transition: background-image 0.5s ease, filter 0.5s ease;
+      background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://w3.org fill='none' stroke='%23d4af37' stroke-opacity='0.065' stroke-width='1.2'%3E%3Ccircle cx='80' cy='80' r='16'/%3E%3Ccircle cx='80' cy='80' r='32'/%3E%3Ccircle cx='80' cy='80' r='48'/%3E%3Ccircle cx='80' cy='80' r='64'/%3E%3Ccircle cx='0' cy='0' r='32'/%3E%3Ccircle cx='0' cy='0' r='48'/%3E%3Ccircle cx='160' cy='0' r='32'/%3E%3Ccircle cx='160' cy='0' r='48'/%3E%3Ccircle cx='0' cy='160' r='32'/%3E%3Ccircle cx='0' cy='160' r='48'/%3E%3Ccircle cx='160' cy='160' r='32'/%3E%3Ccircle cx='160' cy='160' r='48'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
     }
 
-    .bg-overlay {
+    .bg-vignette {
       position: fixed;
       inset: 0;
       z-index: -1;
-      background:
-        radial-gradient(circle at 50% 12%, var(--theme-glow) 0%, transparent 58%),
-        linear-gradient(180deg, var(--theme-tint-top) 0%, var(--theme-tint-mid) 52%, rgba(3, 12, 7, 0.94) 100%);
-      transition: background 0.5s ease;
+      background: radial-gradient(circle at 50% 25%, rgba(12, 22, 16, 0.25) 0%, rgba(7, 8, 7, 0.88) 85%);
     }
 
     nav {
       display: flex;
       justify-content: center;
-      gap: 28px;
-      padding: 15px 20px;
-      background: rgba(4, 15, 9, 0.82);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(52, 235, 119, 0.35);
+      gap: 34px;
+      padding: 20px;
+      background: rgba(9, 10, 9, 0.75);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(226, 190, 83, 0.14);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     nav a {
-      color: var(--text-muted);
+      color: var(--gold-text);
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      transition: color 0.2s ease;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
       cursor: pointer;
+      transition: color 0.2s ease, opacity 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--emerald-bright);
-    }
-
-    header {
-      text-align: center;
-      padding: 68px 20px 48px;
-      border-bottom: 1px solid rgba(52, 235, 119, 0.28);
-    }
-
-    .crest {
-      color: var(--gold-main);
-      font-size: 1.45rem;
-      letter-spacing: 8px;
-      margin-bottom: 8px;
-      text-shadow: 0 0 16px rgba(52, 235, 119, 0.55), 0 2px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    h1 {
-      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
-      font-weight: 900;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #eafff1 0%, #52ff94 45%, #18b858 76%, #d4af37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px rgba(52, 235, 119, 0.32));
-    }
-
-    .subtitle {
-      margin-top: 12px;
-      color: #ebf8ef;
-      font-size: 1.12rem;
-      letter-spacing: 0.6px;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      color: var(--gold-bright);
+      text-decoration: underline;
+      text-underline-offset: 6px;
     }
 
     main {
-      max-width: 1140px;
+      max-width: 980px;
       width: 100%;
       margin: 0 auto;
-      padding: 45px 20px 70px;
+      padding: 50px 24px 80px;
       flex: 1;
+      text-align: center;
     }
 
-    .section-title {
-      color: var(--emerald-bright);
-      font-size: 1.45rem;
-      letter-spacing: 1px;
-      margin-bottom: 22px;
+    /* Großes Emblem & Startseiten-Hero wie bei Waikuteru */
+    .emblem-wrap {
+      margin: 10px auto 18px;
+      width: 135px;
+      height: 150px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      justify-content: center;
     }
 
-    .section-title::before {
-      content: "◆";
-      color: var(--gold-main);
-      font-size: 1.1rem;
+    .brand-title {
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 600;
+      color: var(--gold-text);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .hero-bio {
+      max-width: 660px;
+      margin: 0 auto 22px;
+      color: var(--text-light);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .hero-sub {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      color: var(--text-light);
+      font-size: 1.02rem;
+    }
+
+    .hero-sub strong {
+      color: var(--gold-text);
+      font-weight: 600;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      padding: 13px 34px;
+      background-color: var(--gold-btn);
+      color: #11110f;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      background-color: var(--gold-btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-sm {
+      display: inline-block;
+      padding: 11px 30px;
+      background-color: var(--gold-btn);
+      color: #11110f;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      max-width: 240px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-pill-sm:hover {
+      background-color: var(--gold-btn-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Spiele-Auswahl Sektion */
+    .games-section {
+      margin-top: 75px;
+      padding-top: 50px;
+      border-top: 1px solid rgba(226, 190, 83, 0.16);
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--gold-text);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin: 0 auto 36px;
     }
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
-      margin-bottom: 55px;
+      text-align: left;
     }
 
-    .game-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(52, 235, 119, 0.34);
-      border-radius: 11px;
-      padding: 16px 18px;
+    .game-link-card {
+      background: rgba(16, 18, 16, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 15px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--text-main);
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
     }
 
-    .game-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--emerald-bright);
-      background: rgba(13, 45, 28, 0.88);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(52, 235, 119, 0.28);
+    .game-link-card:hover {
+      border-color: var(--gold-text);
+      background: rgba(24, 27, 23, 0.95);
+      transform: translateY(-2px);
     }
 
-    .game-info strong {
+    .game-link-card strong {
       display: block;
+      color: var(--gold-text);
       font-size: 0.98rem;
-      color: #ecfff3;
+      font-weight: 600;
     }
 
-    .game-info span {
-      font-size: 0.77rem;
-      color: #8ec9a6;
+    .game-link-card span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    .game-arrow {
-      color: var(--gold-main);
-      font-weight: 800;
-      font-size: 1.15rem;
-      transition: transform 0.2s ease;
+    .game-link-card .arrow {
+      color: var(--gold-text);
+      font-size: 1.1rem;
     }
 
-    .game-card:hover .game-arrow {
-      transform: translateX(4px);
-      color: var(--emerald-bright);
+    /* Unterseite für jedes einzelne Zelda-Spiel (Waikuteru Downloads-Layout) */
+    .legal-notice {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
     }
 
-    .mods-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    .quick-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 24px;
-      margin-bottom: 50px;
+      margin-bottom: 42px;
     }
 
-    .mod-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(52, 235, 119, 0.32);
-      border-radius: 12px;
-      padding: 26px;
+    .quick-nav a {
+      color: var(--gold-text);
+      font-size: 1.05rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .quick-nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .game-page-title {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      color: var(--gold-text);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .game-page-info {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      color: var(--text-light);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .mods-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 44px 36px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .mod-item {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .mod-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--emerald-bright);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(52, 235, 119, 0.24);
-    }
-
-    .mod-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--sheikah-cyan);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    .mod-card h3 {
-      color: var(--gold-light);
-      margin-bottom: 10px;
-      font-size: 1.22rem;
-    }
-
-    .mod-card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 22px;
-    }
-
-    .btn-green {
-      display: inline-block;
-      text-align: center;
-      padding: 11px 20px;
-      background: linear-gradient(135deg, #34eb77, #169c47);
-      color: #031208;
-      font-weight: 800;
-      text-decoration: none;
-      border-radius: 7px;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-      border: none;
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-green:hover {
-      filter: brightness(1.1);
-      transform: scale(1.02);
-    }
-
-    .btn-back {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      margin-bottom: 26px;
-      background: rgba(8, 28, 17, 0.9);
-      border: 1px solid var(--emerald-bright);
-      color: var(--emerald-bright);
-      font-weight: 700;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
+      text-align: center;
     }
 
-    .btn-back:hover {
-      background: var(--emerald-bright);
-      color: #031208;
+    .mod-thumb {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      border: 1px solid rgba(226, 190, 83, 0.35);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     }
 
-    .game-banner {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 14px;
-      padding: 30px;
-      margin-bottom: 32px;
+    .mod-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 12, 9, 0.45) 0%, rgba(8, 12, 9, 0.78) 100%);
     }
 
-    .game-banner .era-label {
-      color: var(--gold-main);
-      font-size: 0.82rem;
+    .mod-thumb-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      color: var(--gold-text);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .mod-thumb-title {
+      position: relative;
+      z-index: 1;
+      color: #fff6d1;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
-    .game-banner h2 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      color: #ecfff3;
-      margin: 6px 0 10px;
+    .mod-item h3 {
+      color: var(--gold-text);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-bottom: 8px;
     }
 
-    .game-banner p {
-      color: var(--text-muted);
-      max-width: 780px;
-    }
-
-    .about-box {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(52, 235, 119, 0.32);
-      border-radius: 12px;
-      padding: 26px;
-    }
-
-    .about-box p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
+    .mod-version {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
     }
 
     .hidden {
@@ -337,51 +368,30 @@
 
     footer {
       text-align: center;
-      padding: 26px 20px;
-      background: rgba(4, 14, 8, 0.92);
-      border-top: 1px solid rgba(52, 235, 119, 0.25);
-      color: #82a38f;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(226, 190, 83, 0.14);
+      color: var(--text-muted);
       font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-layer" id="bg-layer"></div>
-  <div class="bg-overlay"></div>
+  <div class="bg-photo" id="bg-photo"></div>
+  <div class="bg-pattern"></div>
+  <div class="bg-vignette"></div>
 
   <nav>
-    <a onclick="showHome()">Alle Spiele</a>
-    <a onclick="showHome('highlights')">Top Mods</a>
-    <a onclick="showHome('about')">Über mich</a>
-    <a href="https://github.com" target="_blank">GitHub</a>
+    <a onclick="showHome()">Startseite</a>
+    <a onclick="showHome('all-games')">Alle Zelda-Spiele</a>
+    <a onclick="openGame('totk')">Tears of the Kingdom</a>
+    <a onclick="openGame('botw')">Breath of the Wild</a>
   </nav>
 
-  <header>
-    <div class="crest">▲ &nbsp; ▲ ▲</div>
-    <h1>SteffelMods</h1>
-    <p class="subtitle">Custom Mods, HD-Texturen &amp; Gameplay-Erweiterungen für jedes Spiel der The Legend of Zelda-Reihe</p>
-  </header>
-
   <main>
-    <!-- STARTSEITE: ALLE 21 ZELDA SPIELE -->
+    <!-- STARTSEITE -->
     <div id="home-view">
-      <h2 class="section-title">Alle Zelda-Spiele – Wähle einen Teil für seine Mods</h2>
-      <div class="games-grid" id="games-list"></div>
-
-      <h2 class="section-title" id="highlights">Aktuelle Fokus-Projekte</h2>
-      <div class="mods-grid">
-        <div class="mod-card">
-          <div>
-            <span class="mod-tag">In Arbeit</span>
-            <h3>Hyrule Overhaul Pack</h3>
-            <p>Überarbeitete Rüstungs-Texturen, schärfere Waffen-Details und frische Effekte.</p>
-          </div>
-          <button class="btn-green" onclick="openGame('botw')">Zu Breath of the Wild →</button>
-        </div>
-
-        <div class="mod-card">
-          <div>
-            <span class="mod-tag">In Arbeit</span>
-            <h3>Classic Era HD-Texturen</h3>
-            <p>Moderne Textur-Upgrades und Custom-Skins für die beliebtesten 3D-Klassiker.</p>
+      <div class="emblem-wrap">
+        <svg viewBox="0 0 140 160" width="130" height="145" xmlns="http://w3.org">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
