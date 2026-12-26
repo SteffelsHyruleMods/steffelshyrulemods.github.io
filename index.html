@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SteffelsHyruleMods – Offizielle Modding-Seite</title>
+  <title>SteffelsHyruleMods – Zelda Modding &amp; Custom Content</title>
   <style>
+    :root {
+      --bg-dark: #07130d;
+      --bg-forest: #0d2218;
+      --card-bg: rgba(12, 31, 22, 0.84);
+      --gold-light: #fff3b8;
+      --gold-main: #d4af37;
+      --gold-dark: #9c7615;
+      --emerald-glow: #2ecc71;
+      --sheikah-cyan: #38e8ff;
+      --text-main: #eef5f0;
+      --text-muted: #a6bfb0;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,139 +25,277 @@
     }
 
     body {
-      background-color: #0b0d10;
-      color: #e6e8ec;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      /* Atmosphärischer Vergessenes-Plateau-Hintergrund (Himmel, Nebel & grüne Hügel-Silhouetten) */
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(46, 204, 113, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 80% 25%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, rgba(7, 19, 13, 0.55) 0%, rgba(7, 19, 13, 0.92) 65%, #06100b 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b2419'/%3E%3Cstop offset='55%25' stop-color='%2317422d'/%3E%3Cstop offset='100%25' stop-color='%2308160f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='800' fill='url(%23sky)'/%3E%3Ccircle cx='1120' cy='160' r='90' fill='%23d4af37' opacity='0.08'/%3E%3Cpath d='M0,460 Q260,360 540,430 T1080,390 T1440,440 L1440,800 L0,800 Z' fill='%230f2e1f' opacity='0.75'/%3E%3Cpath d='M0,530 Q360,450 720,510 T1440,470 L1440,800 L0,800 Z' fill='%230b2217' opacity='0.9'/%3E%3Cpath d='M0,610 Q420,550 880,620 T1440,580 L1440,800 L0,800 Z' fill='%2307160f'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px 20px;
+      background: rgba(6, 17, 11, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-main);
     }
 
     header {
       text-align: center;
-      padding: 60px 20px 45px;
-      background: radial-gradient(circle at top, #1f1b10 0%, #0b0d10 75%);
+      padding: 75px 20px 55px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      position: relative;
+    }
+
+    .crest {
+      color: var(--gold-main);
+      font-size: 1.4rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      opacity: 0.9;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
       font-weight: 800;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      background: linear-gradient(135deg, #fff2b2 0%, #d4af37 45%, #aa7c11 100%);
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 25px rgba(212, 175, 55, 0.2);
+      filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.25));
     }
 
     .subtitle {
-      margin-top: 12px;
-      color: #c9a959;
+      margin-top: 14px;
+      color: #c8dfc9;
       font-size: 1.1rem;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .badge-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(20, 52, 36, 0.8);
+      border: 1px solid rgba(46, 204, 113, 0.4);
+      color: #9ef0be;
     }
 
     main {
-      max-width: 1000px;
+      max-width: 1050px;
       width: 100%;
       margin: 0 auto;
-      padding: 50px 20px;
+      padding: 55px 20px;
       flex: 1;
     }
 
     .section-title {
-      color: #d4af37;
+      color: var(--gold-main);
       font-size: 1.5rem;
-      margin-bottom: 25px;
-      border-left: 4px solid #d4af37;
-      padding-left: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: "◆";
+      color: var(--emerald-glow);
+      font-size: 1.1rem;
     }
 
     .mods-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
+      margin-bottom: 60px;
     }
 
     .mod-card {
-      background: #13171d;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 10px;
-      padding: 24px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .mod-card:hover {
-      transform: translateY(-4px);
-      border-color: #d4af37;
+      transform: translateY(-5px);
+      border-color: var(--gold-main);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(46, 204, 113, 0.15);
+    }
+
+    .mod-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--sheikah-cyan);
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .mod-card h3 {
-      color: #f3d266;
+      color: var(--gold-light);
       margin-bottom: 10px;
       font-size: 1.25rem;
     }
 
     .mod-card p {
-      color: #b0b6c0;
+      color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .btn-gold {
       display: inline-block;
+      text-align: center;
       padding: 10px 20px;
-      background: linear-gradient(135deg, #d4af37, #b08922);
-      color: #0b0d10;
-      font-weight: 700;
+      background: linear-gradient(135deg, #e2c044, #b5891e);
+      color: #07130d;
+      font-weight: 800;
       text-decoration: none;
       border-radius: 6px;
       font-size: 0.9rem;
-      transition: opacity 0.2s ease;
+      letter-spacing: 0.5px;
+      transition: filter 0.2s ease, transform 0.15s ease;
     }
 
     .btn-gold:hover {
-      opacity: 0.9;
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+
+    .about-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .about-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
     }
 
     footer {
       text-align: center;
-      padding: 25px;
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
-      color: #7c828d;
+      padding: 28px 20px;
+      background: rgba(5, 14, 9, 0.9);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      color: #799685;
       font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
 
+  <nav>
+    <a href="#mods">Mods</a>
+    <a href="#about">Über mich</a>
+    <a href="https://github.com" target="_blank">GitHub</a>
+  </nav>
+
   <header>
+    <div class="crest">▲ &nbsp; ▲ ▲</div>
     <h1>SteffelsHyruleMods</h1>
-    <p class="subtitle">Custom Mods, Texturen &amp; Projekte</p>
+    <p class="subtitle">Hochwertige Mods, Texturen &amp; Erweiterungen für die Welt von The Legend of Zelda</p>
+    <div class="badge-row">
+      <span class="badge">Breath of the Wild</span>
+      <span class="badge">Tears of the Kingdom</span>
+      <span class="badge">Custom Textures &amp; Gameplay</span>
+    </div>
   </header>
 
   <main>
-    <h2 class="section-title">Meine Mods &amp; Projekte</h2>
+    <h2 class="section-title" id="mods">Aktuelle Mods &amp; Projekte</h2>
 
     <div class="mods-grid">
       <div class="mod-card">
-        <h3>Projekt #1 – In Arbeit</h3>
-        <p>Hier kannst du deine erste Mod beschreiben – zum Beispiel neue Rüstungen, Texturen oder Gameplay-Anpassungen.</p>
-        <a href="#" class="btn-gold">Bald verfügbar</a>
+        <div>
+          <span class="mod-tag">In Entwicklung</span>
+          <h3>Projekt #1 – Rüstungen &amp; Waffen</h3>
+          <p>Individuelle Texturen, überarbeitete Details und neue Ausrüstung für deine Reise durch Hyrule.</p>
+        </div>
+        <a href="#mods" class="btn-gold">Bald verfügbar</a>
       </div>
 
       <div class="mod-card">
-        <h3>Projekt #2 – Geplant</h3>
-        <p>Platzhalter für weitere Ideen, Werkzeuge oder Download-Links zu deinen Veröffentlichungen.</p>
-        <a href="#" class="btn-gold">Details folgen</a>
+        <div>
+          <span class="mod-tag">Geplant</span>
+          <h3>Projekt #2 – Welt &amp; Atmosphäre</h3>
+          <p>Visuelle Verbesserungen und Gameplay-Anpassungen für ein noch intensiveres Abenteuer.</p>
+        </div>
+        <a href="#mods" class="btn-gold">Details folgen</a>
       </div>
+
+      <div class="mod-card">
+        <div>
+          <span class="mod-tag">Community</span>
+          <h3>Projekt #3 – Custom Tweaks</h3>
+          <p>Nützliche Qualitäts-Verbesserungen und eigene Ideen – sauber getestet und bereit zum Download.</p>
+        </div>
+        <a href="#mods" class="btn-gold">In Planung</a>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="about">Über SteffelsHyruleMods</h2>
+    <div class="about-box">
+      <p>
+        Willkommen auf meiner offiziellen Modding-Seite! Hier findest du meine eigenen Projekte, Custom-Inhalte und Erweiterungen rund um das <strong>The Legend of Zelda</strong>-Universum. Alle Releases werden hier mit Beschreibung und Download-Möglichkeit veröffentlicht.
+      </p>
     </div>
   </main>
 
   <footer>
-    &copy; 2026 SteffelsHyruleMods &bull; Hosted on GitHub Pages
+    &copy; 2026 SteffelsHyruleMods &bull; Hyrule Modding Hub
   </footer>
 
 </body>
