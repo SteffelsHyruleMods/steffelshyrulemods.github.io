@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SteffelsHyruleMods – Offizielle Modding-Seite</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b0d10;
+      color: #e6e8ec;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 45px;
+      background: radial-gradient(circle at top, #1f1b10 0%, #0b0d10 75%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fff2b2 0%, #d4af37 45%, #aa7c11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 25px rgba(212, 175, 55, 0.2);
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: #c9a959;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 50px 20px;
+      flex: 1;
+    }
+
+    .section-title {
+      color: #d4af37;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      border-left: 4px solid #d4af37;
+      padding-left: 12px;
+    }
+
+    .mods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .mod-card {
+      background: #13171d;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mod-card:hover {
+      transform: translateY(-4px);
+      border-color: #d4af37;
+    }
+
+    .mod-card h3 {
+      color: #f3d266;
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .mod-card p {
+      color: #b0b6c0;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #d4af37, #b08922);
+      color: #0b0d10;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      color: #7c828d;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SteffelsHyruleMods</h1>
+    <p class="subtitle">Custom Mods, Texturen &amp; Projekte</p>
+  </header>
+
+  <main>
+    <h2 class="section-title">Meine Mods &amp; Projekte</h2>
+
+    <div class="mods-grid">
+      <div class="mod-card">
+        <h3>Projekt #1 – In Arbeit</h3>
+        <p>Hier kannst du deine erste Mod beschreiben – zum Beispiel neue Rüstungen, Texturen oder Gameplay-Anpassungen.</p>
+        <a href="#" class="btn-gold">Bald verfügbar</a>
+      </div>
+
+      <div class="mod-card">
+        <h3>Projekt #2 – Geplant</h3>
+        <p>Platzhalter für weitere Ideen, Werkzeuge oder Download-Links zu deinen Veröffentlichungen.</p>
+        <a href="#" class="btn-gold">Details folgen</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 SteffelsHyruleMods &bull; Hosted on GitHub Pages
+  </footer>
+
+</body>
+</html>
