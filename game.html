@@ -25,7 +25,8 @@
     .topbar { min-height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid var(--line); }
     .brand { grid-column: 2; justify-self: center; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 18px Georgia, serif; }
     .brand-icon { width: 42px; height: 42px; }
-    .top-link { grid-column: 3; justify-self: end; color: var(--gold-light); font-weight: 700; text-decoration: none; }
+    .top-links { grid-column: 3; justify-self: end; display: flex; gap: 18px; }
+    .top-link { color: var(--gold-light); font-weight: 700; text-decoration: none; }
     .top-link:hover { text-decoration: underline; }
     .intro { padding: 78px 0 35px; }
     .kicker { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
@@ -51,7 +52,8 @@
       .topbar { grid-template-columns: 1fr; grid-template-rows: 54px 24px; padding: 6px 0; }
       .brand { grid-column: 1; grid-row: 1; gap: 6px; font-size: 12px; }
       .brand-icon { width: 32px; height: 32px; }
-      .top-link { grid-column: 1; grid-row: 2; justify-self: center; font-size: 12px; }
+      .top-links { grid-column: 1; grid-row: 2; justify-self: center; gap: 18px; }
+      .top-link { font-size: 12px; }
       .intro { padding-top: 50px; }
     }
   </style>
@@ -59,7 +61,10 @@
 <body>
   <header class="shell topbar">
     <a class="brand" href="index.html"><img class="brand-icon" src="assets/steffel-slate-mark.svg" alt=""> Steffel Hyrule Mods</a>
-    <a class="top-link" href="games.html">All Zelda games</a>
+    <div class="top-links">
+      <a class="top-link" href="games.html">All Zelda games</a>
+      <a class="top-link" href="guide.html">Modding guide</a>
+    </div>
   </header>
 
   <main class="shell">
@@ -155,16 +160,24 @@
       makeModCard(
         "Design concept — not playable",
         `${game.title}: Steffel Mod Concept`,
-        "A short, title-specific planning brief with a visual direction and prototype checklist. This is not a playable mod, game patch, or installable asset pack.",
+        `Design notes only—not a playable ${game.title} mod. Read the modding guide to learn what it takes to develop and test a real game mod.`,
         [
           {
-            label: "Download concept brief ZIP",
+            label: "Download concept brief (not a mod)",
             href: `mods/concepts/${game.slug}-concept-pack.zip`,
             download: `${game.slug}-concept-pack.zip`,
             big: true
           }
         ]
       );
+      const guide = document.createElement("p");
+      guide.className = "note";
+      guide.append("Want to make a real mod? Read the ");
+      const guideLink = document.createElement("a");
+      guideLink.href = "guide.html";
+      guideLink.textContent = "Zelda modding guide";
+      guide.append(guideLink, ". Concept downloads are not playable mods.");
+      modList.append(guide);
     }
   </script>
 </body>
