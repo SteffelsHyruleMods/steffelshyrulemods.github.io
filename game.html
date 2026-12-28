@@ -35,6 +35,7 @@
     .note { max-width: 760px; padding: 14px 16px; border-left: 3px solid var(--gold); background: rgba(14, 32, 23, .72); }
     .mod-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 14px 0 80px; }
     .mod { min-height: 250px; display: flex; flex-direction: column; padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(23, 54, 41, .68), rgba(12, 25, 18, .94)); }
+    .mod-cover { display: block; width: 100%; aspect-ratio: 16 / 9; margin: -25px -25px 20px; width: calc(100% + 50px); object-fit: cover; border-bottom: 1px solid var(--line); }
     .mod-label { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     .mod h2 { margin: 10px 0 8px; font: 700 25px/1.2 Georgia, serif; }
     .mod p { margin: 0; color: var(--muted); }
@@ -44,6 +45,7 @@
     .button.big { min-height: 54px; padding: 0 22px; font-size: 15px; }
     .button:hover { background: var(--gold-light); }
     .empty { margin: 16px 0 80px; padding: 28px; border: 1px solid var(--line); background: var(--forest); }
+    .empty-cover { display: block; width: min(100%, 560px); aspect-ratio: 16 / 9; margin: 0 0 22px; object-fit: cover; border: 1px solid var(--line); }
     .empty h2 { margin-top: 0; font: 700 25px Georgia, serif; }
     .empty p { color: var(--muted); }
     footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 13px; }
@@ -76,6 +78,12 @@
     </section>
 
     <section class="mod-list" id="mod-list" aria-label="Available mods"></section>
+    <section class="empty" id="empty-state" hidden>
+      <img class="empty-cover" id="game-cover" alt="">
+      <h2>No playable mod published for this game yet</h2>
+      <p>The image is original game-page artwork, not a mod preview. We will add a real download here when a compatible mod is made and tested.</p>
+      <a class="button" href="guide.html">Read the modding guide</a>
+    </section>
     <section class="empty" id="not-found" hidden>
       <h2>Game page not found</h2>
       <p>Choose a title from the game directory.</p>
@@ -93,11 +101,18 @@
     const game = window.zeldaGames.find((item) => item.slug === slug);
     const gameInfo = document.getElementById("game-info");
     const modList = document.getElementById("mod-list");
+    const emptyState = document.getElementById("empty-state");
     const notFound = document.getElementById("not-found");
 
-    function makeModCard(label, title, description, links) {
+    function makeModCard(label, title, description, links, coverPath) {
       const card = document.createElement("article");
       card.className = "mod";
+
+      const cover = document.createElement("img");
+      cover.className = "mod-cover";
+      cover.src = coverPath;
+      cover.alt = `${title} cover artwork`;
+      cover.loading = "lazy";
 
       const modLabel = document.createElement("span");
       modLabel.className = "mod-label";
@@ -120,7 +135,7 @@
         actions.append(link);
       });
 
-      card.append(modLabel, heading, copy, actions);
+      card.append(cover, modLabel, heading, copy, actions);
       modList.append(card);
     }
 
@@ -140,44 +155,36 @@
 
       if (game.slug === "breath-of-the-wild") {
         makeModCard(
-          "Cemu profile pack",
+          "BOTW for Cemu · randomizer profile",
           "Hyrule Enemy Shuffle",
           "One combined ZIP with the custom enemy-camp profile and an unmodified source snapshot of the community randomizer. The randomizer is source code, not a ready-to-run app.",
           [
             { label: "Download combined BOTW ZIP", href: "mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip", download: "hyrule-enemy-shuffle.zip", big: true }
-          ]
+          ],
+          "assets/mod-covers/hyrule-enemy-shuffle.svg"
         );
-        makeModCard(
-          "Visual concept kit",
-          "Royal Hyrule",
-          "A gold-and-blue texture palette concept. This download is not a finished, game-ready texture replacement.",
-          [
-            { label: "Download concept kit ZIP", href: "mods/breath-of-the-wild/royal-hyrule/royal-hyrule.zip", download: "royal-hyrule.zip" }
-          ]
-        );
+        [
+          ["dawn-patrol", "Dawn Patrol", "A gentler enemy-camp shuffle weighted toward junior enemies."],
+          ["hyrule-road-mix", "Hyrule Road Mix", "A balanced mix of junior and middle-tier camp enemies."],
+          ["nightfall-challenge", "Nightfall Challenge", "A tougher camp shuffle favoring middle-tier enemies."]
+        ].forEach(([slug, name, description]) => {
+          makeModCard(
+            "BOTW for Cemu · randomizer profile",
+            name,
+            `${description} Requires the separate randomizer app and its DLC/AOC camp data.`,
+            [
+              { label: `Download ${name} ZIP`, href: `mods/breath-of-the-wild/${slug}/${slug}.zip`, download: `${slug}.zip`, big: true }
+            ],
+            `assets/mod-covers/${slug}.svg`
+          );
+        });
+      } else {
+        emptyState.hidden = false;
+        const cover = document.getElementById("game-cover");
+        cover.src = `assets/mod-covers/${game.slug}.svg`;
+        cover.alt = `Original artwork for ${game.title}; not an in-game screenshot`;
       }
 
-      makeModCard(
-        "Design concept — not playable",
-        `${game.title}: Steffel Mod Concept`,
-        `Design notes only—not a playable ${game.title} mod. Read the modding guide to learn what it takes to develop and test a real game mod.`,
-        [
-          {
-            label: "Download concept brief (not a mod)",
-            href: `mods/concepts/${game.slug}-concept-pack.zip`,
-            download: `${game.slug}-concept-pack.zip`,
-            big: true
-          }
-        ]
-      );
-      const guide = document.createElement("p");
-      guide.className = "note";
-      guide.append("Want to make a real mod? Read the ");
-      const guideLink = document.createElement("a");
-      guideLink.href = "guide.html";
-      guideLink.textContent = "Zelda modding guide";
-      guide.append(guideLink, ". Concept downloads are not playable mods.");
-      modList.append(guide);
     }
   </script>
 </body>

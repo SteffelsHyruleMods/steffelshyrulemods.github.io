@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Generate original Zelda catalog covers and BOTW randomizer profile packs."""
+
+import hashlib
+import html
+import json
+import re
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "games-data.js"
+COVERS = ROOT / "assets" / "mod-covers"
+BOTW_PACKS = ROOT / "mods" / "breath-of-the-wild"
+ENTRY = re.compile(
+    r'\{ slug: "([^"]+)", title: "([^"]+)", platforms: "([^"]+)", '
+    r'type: "([^"]+)", cemu: (true|false)(?:, note: "([^"]*)")? \}'
+)
+
+ENEMIES = {
+    "bokoblin_scout": "Enemy_Bokoblin_Junior",
+    "bokoblin_veteran": "Enemy_Bokoblin_Middle",
+    "lizalfos_scout": "Enemy_Lizalfos_Junior",
+    "lizalfos_veteran": "Enemy_Lizalfos_Middle",
+    "moblin_scout": "Enemy_Moriblin_Junior",
+    "moblin_veteran": "Enemy_Moriblin_Middle",
+}
+
+PROFILE_PACKS = [
+    {
+        "slug": "dawn-patrol",
+        "name": "Dawn Patrol",
+        "description": "A gentler camp shuffle weighted toward junior Bokoblins, Lizalfos, and Moblins.",
+        "weights": {
+            "bokoblin_scout": 50.0,
+            "lizalfos_scout": 30.0,
+            "moblin_scout": 20.0,
+        },
+    },
+    {
+        "slug": "hyrule-road-mix",
+        "name": "Hyrule Road Mix",
+        "description": "A balanced mix of junior and middle-tier Bokoblin, Lizalfos, and Moblin camp enemies.",
+        "weights": {
+            "bokoblin_scout": 25.0,
+            "bokoblin_veteran": 15.0,
+            "lizalfos_scout": 20.0,
+            "lizalfos_veteran": 15.0,
+            "moblin_scout": 15.0,
+            "moblin_veteran": 10.0,
+        },
+    },
+    {
+        "slug": "nightfall-challenge",
+        "name": "Nightfall Challenge",
+        "description": "A tougher camp shuffle favoring middle-tier enemies while retaining some junior variants.",
+        "weights": {
+            "bokoblin_veteran": 30.0,
+            "lizalfos_scout": 10.0,
+            "lizalfos_veteran": 30.0,
+            "moblin_scout": 10.0,
+            "moblin_veteran": 20.0,
+        },
+    },
+]
+
+
+def make_cover(slug, title, label):
+    digest = hashlib.sha256(slug.encode("utf-8")).digest()
+    hue = int.from_bytes(digest[:2], "big") % 360
+    details = []
+    for index in range(7):
+        x = 70 + digest[index] % 500
+        y = 35 + digest[index + 7] % 210
+        radius = 18 + digest[index + 14] % 58
+        details.append(
+            f'<circle cx="{x}" cy="{y}" r="{radius}" fill="none" '
+            f'stroke="hsl({hue}, 28%, 48%)" stroke-opacity=".22"/>'
+        )
+    safe_title = html.escape(title)
+    safe_label = html.escape(label)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">{safe_title} — {safe_label}</title>
+  <desc id="desc">Original abstract slate-and-gold illustration for {safe_title}; not an in-game screenshot.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="hsl({hue}, 30%, 18%)"/>
+      <stop offset="1" stop-color="#09110d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#efcf82"/>
+      <stop offset="1" stop-color="#b88735"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g>{''.join(details)}</g>
+  <path d="M320 38 430 99v132L320 322 210 231V99z" fill="#09110d" fill-opacity=".72" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M320 70 398 116v96l-78 65-78-65v-96z" fill="none" stroke="#719a7c" stroke-opacity=".7" stroke-width="2"/>
+  <path d="m320 102 56 113h-36l-20-45-20 45h-36z" fill="url(#gold)" fill-opacity=".9"/>
+  <text x="320" y="286" text-anchor="middle" fill="#f4f0e7" font-family="Georgia,serif" font-size="24" font-weight="bold">{safe_title}</text>
+  <text x="320" y="333" text-anchor="middle" fill="#efcf82" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">{safe_label.upper()}</text>
+</svg>
+"""
+
+
+def read_games():
+    source = CATALOG.read_text(encoding="utf-8")
+    games = [
+        {
+            "slug": match.group(1),
+            "title": match.group(2),
+            "platforms": match.group(3),
+        }
+        for match in ENTRY.finditer(source)
+    ]
+    if not games:
+        raise SystemExit("No Zelda game entries found in games-data.js")
+    return games
+
+
+def build_catalog_covers(games):
+    COVERS.mkdir(parents=True, exist_ok=True)
+    for game in games:
+        cover = make_cover(game["slug"], game["title"], "Zelda game page illustration")
+        (COVERS / f'{game["slug"]}.svg').write_text(cover, encoding="utf-8")
+
+
+def build_profile_packs():
+    for pack in PROFILE_PACKS:
+        weights = pack["weights"]
+        if abs(sum(weights.values()) - 100.0) > 0.000001:
+            raise ValueError(f'{pack["name"]} weights must total 100')
+
+        slug = pack["slug"]
+        name = pack["name"]
+        profile = {
+            "name": name,
+            "description": pack["description"],
+            "author": "Steffel",
+            "items": [
+                "Randomizes overworld enemy camps in Breath of the Wild",
+                "Uses Bokoblin, Lizalfos, and Moblin variants",
+                "Requires the randomizer's DLC/AOC enemy-camp data",
+            ],
+            "lists": {
+                "steffelEnemyShuffle": {
+                    ENEMIES[enemy]: weight for enemy, weight in weights.items()
+                }
+            },
+            "patches": {
+                "#enemycamps": {
+                    "UnitConfigName": "@steffelEnemyShuffle"
+                }
+            },
+        }
+        cover = make_cover(slug, name, "BOTW Cemu randomizer profile")
+        manifest = {
+            "name": name,
+            "game": "The Legend of Zelda: Breath of the Wild (Wii U)",
+            "platform": "Cemu",
+            "category": "Randomizer profile",
+            "author": "Steffel",
+            "version": "1.0.0",
+            "status": "profile pack; requires the separate randomizer app",
+            "playable": False,
+            "profile_file": "profile.json",
+            "requires": [
+                "A legally obtained Breath of the Wild Wii U game dump",
+                "Cemu",
+                "RoccoDev's Breath of the Wild Randomizer application",
+                "The randomizer's DLC/AOC enemy-camp data",
+            ],
+        }
+        readme = f"""# {name}
+
+{pack["description"]}
+
+## What this download is
+
+This is a custom profile for the community Breath of the Wild Randomizer. It is not a standalone application or a finished game patch.
+
+## Requirements
+
+- Your own legally obtained Wii U copy of Breath of the Wild and Cemu.
+- RoccoDev's [Breath of the Wild Randomizer](https://github.com/roccodev/botw-randomizer). It is source code and must be built; see the project's README and include its Git submodules when building.
+- The randomizer's DLC/AOC enemy-camp data.
+
+## Setup
+
+1. Extract this ZIP.
+2. Copy `profile.json` into the randomizer's `RandomizerProfiles` folder.
+3. Build and launch the separate randomizer app, choose **{name}**, and generate output using your own game files.
+4. Follow the randomizer's instructions to load its generated files in Cemu. Back up your game files first.
+
+The `cover.svg` file is original promotional artwork, not a screenshot from the game.
+"""
+        target_dir = BOTW_PACKS / slug
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (COVERS / f"{slug}.svg").write_text(cover, encoding="utf-8")
+        target = target_dir / f"{slug}.zip"
+        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("README.md", readme)
+            archive.writestr("manifest.json", json.dumps(manifest, indent=2) + "\n")
+            archive.writestr("profile.json", json.dumps(profile, indent=2) + "\n")
+            archive.writestr("cover.svg", cover)
+
+
+def main():
+    games = read_games()
+    build_catalog_covers(games)
+    build_profile_packs()
+    print(f"Built {len(games)} original game illustrations and {len(PROFILE_PACKS)} BOTW profile packs.")
+
+
+if __name__ == "__main__":
+    main()

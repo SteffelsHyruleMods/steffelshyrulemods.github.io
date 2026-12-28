@@ -40,6 +40,7 @@
     .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; padding-bottom: 82px; }
     .game { min-height: 220px; display: flex; flex-direction: column; padding: 21px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(23, 54, 41, .68), rgba(12, 25, 18, .94)); }
     .game[hidden] { display: none; }
+    .game-cover { width: calc(100% + 42px); aspect-ratio: 16 / 9; margin: -21px -21px 16px; object-fit: cover; border-bottom: 1px solid var(--line); }
     .game-type { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     .game h2 { margin: 10px 0 7px; font: 700 22px/1.2 Georgia, serif; }
     .platforms { margin: 0; color: var(--muted); font-size: 13px; }
@@ -74,7 +75,7 @@
     <section class="intro">
       <span class="kicker">Game directory</span>
       <h1>Choose your Hyrule</h1>
-      <p>Open a Zelda game page for actual playable downloads or clearly marked design concepts. Concept briefs are planning documents, not playable mods.</p>
+      <p>Open a Zelda game page to see available playable downloads and original cover artwork. Games without a finished, tested mod are clearly marked.</p>
     </section>
 
     <div class="tools" aria-label="Find and filter games">
@@ -115,6 +116,12 @@
         const article = document.createElement("article");
         article.className = "game";
 
+        const cover = document.createElement("img");
+        cover.className = "game-cover";
+        cover.src = `assets/mod-covers/${game.slug}.svg`;
+        cover.alt = `Original artwork for ${game.title}, not a game screenshot`;
+        cover.loading = "lazy";
+
         const type = document.createElement("span");
         type.className = "game-type";
         type.textContent = game.type === "main" ? "Main series" : "Spin-off";
@@ -129,8 +136,8 @@
         const status = document.createElement("span");
         status.className = "game-status";
         status.textContent = game.slug === "breath-of-the-wild"
-          ? "1 randomizer profile bundle + 1 visual concept kit"
-          : "Concept brief only — no playable mod";
+          ? "4 Cemu randomizer profile downloads"
+          : "No playable mod published yet";
 
         const link = document.createElement("a");
         link.className = "game-button";
@@ -138,7 +145,7 @@
         link.textContent = "View this game's mods";
         link.setAttribute("aria-label", `View mods for ${game.title}`);
 
-        article.append(type, title, platforms, status, link);
+        article.append(cover, type, title, platforms, status, link);
         list.append(article);
       });
 

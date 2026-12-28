@@ -72,7 +72,7 @@
       min-height: 710px;
       position: relative;
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(6, 15, 10, 0.94) 0%, rgba(6, 15, 10, 0.72) 42%, rgba(6, 15, 10, 0.18) 72%, rgba(6, 15, 10, 0.35) 100%),
@@ -205,6 +205,7 @@
       position: relative;
       overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: flex-end;
       transition: 220ms ease;
     }
@@ -220,24 +221,7 @@
     }
     .card:nth-child(2) { background: linear-gradient(145deg, rgba(34, 48, 38, 0.85), rgba(10, 20, 15, 0.95)); }
     .card:nth-child(3) { background: linear-gradient(145deg, rgba(19, 55, 45, 0.78), rgba(8, 18, 13, 0.95)); }
-    .card-art {
-      position: absolute;
-      width: 210px;
-      height: 210px;
-      right: -28px;
-      top: 12px;
-      border: 1px solid rgba(212, 173, 85, 0.18);
-      border-radius: 50%;
-      opacity: 0.72;
-    }
-    .card-art::before, .card-art::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(212, 173, 85, 0.18);
-      border-radius: 50%;
-      inset: 22px;
-    }
-    .card-art::after { inset: 48px; background: rgba(212, 173, 85, 0.06); }
+    .card-cover { position: relative; z-index: 2; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
     .card-content {
       position: relative;
       z-index: 2;
@@ -444,34 +428,55 @@
 
       <div class="cards">
         <article class="card" data-game="botw">
-          <div class="card-art" aria-hidden="true"></div>
+          <img class="card-cover" src="assets/mod-covers/hyrule-enemy-shuffle.svg" alt="Original cover art for Hyrule Enemy Shuffle, not a gameplay screenshot">
           <div class="card-content">
-            <span class="status">Cemu profile pack</span>
+            <span class="status">BOTW for Cemu · profile bundle</span>
             <h3>Hyrule Enemy Shuffle</h3>
-            <p>Includes the custom profile and community randomizer source in one ZIP. The app source must be built before use.</p>
+            <p>Custom enemy-camp shuffle profile plus the community randomizer source. The app source must be built before use.</p>
             <a class="card-download centered" href="mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip" download="hyrule-enemy-shuffle.zip">
-              Download combined BOTW ZIP <span aria-hidden="true">↓</span>
+              Download profile bundle <span aria-hidden="true">↓</span>
             </a>
             <p class="hero-note centered-note">Source code is not an installer.</p>
           </div>
         </article>
         <article class="card" data-game="botw">
-          <div class="card-art" aria-hidden="true"></div>
+          <img class="card-cover" src="assets/mod-covers/dawn-patrol.svg" alt="Original cover art for Dawn Patrol, not a gameplay screenshot">
           <div class="card-content">
-            <span class="status">Visual concept kit</span>
-            <h3>Royal Hyrule</h3>
-            <p>A gold-and-blue palette concept for Breath of the Wild. Not a game-ready texture replacement.</p>
-            <a class="card-download" href="mods/breath-of-the-wild/royal-hyrule/royal-hyrule.zip" download>
-              Download concept kit <span aria-hidden="true">↓</span>
+            <span class="status">BOTW for Cemu · randomizer profile</span>
+            <h3>Dawn Patrol</h3>
+            <p>A gentler camp shuffle weighted toward junior enemies.</p>
+            <a class="card-download centered" href="mods/breath-of-the-wild/dawn-patrol/dawn-patrol.zip" download>
+              Download profile <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" data-game="botw">
+          <img class="card-cover" src="assets/mod-covers/hyrule-road-mix.svg" alt="Original cover art for Hyrule Road Mix, not a gameplay screenshot">
+          <div class="card-content">
+            <span class="status">BOTW for Cemu · randomizer profile</span>
+            <h3>Hyrule Road Mix</h3>
+            <p>A balanced mix of junior and middle-tier camp enemies.</p>
+            <a class="card-download centered" href="mods/breath-of-the-wild/hyrule-road-mix/hyrule-road-mix.zip" download>
+              Download profile <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" data-game="botw">
+          <img class="card-cover" src="assets/mod-covers/nightfall-challenge.svg" alt="Original cover art for Nightfall Challenge, not a gameplay screenshot">
+          <div class="card-content">
+            <span class="status">BOTW for Cemu · randomizer profile</span>
+            <h3>Nightfall Challenge</h3>
+            <p>A tougher camp shuffle favoring middle-tier enemies.</p>
+            <a class="card-download centered" href="mods/breath-of-the-wild/nightfall-challenge/nightfall-challenge.zip" download>
+              Download profile <span aria-hidden="true">↓</span>
             </a>
           </div>
         </article>
         <article class="card" data-game="other">
-          <div class="card-art" aria-hidden="true"></div>
           <div class="card-content">
-            <span class="status">Planned Cemu project</span>
+            <span class="status">Other Zelda games</span>
             <h3>Other Wii U Zelda titles</h3>
-            <p>Browse individual pages for Zelda games and see the mods available for each one.</p>
+            <p>Browse each game page. A title gets a mod download only once a playable mod is actually available.</p>
             <a class="card-download" href="games.html">Browse all game pages <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -490,8 +495,8 @@
             <span>Zelda game pages in the catalog</span>
           </article>
           <article class="fact">
-            <strong>2</strong>
-            <span>Breath of the Wild downloads: one profile bundle and one visual concept kit</span>
+            <strong>4</strong>
+            <span>Breath of the Wild randomizer profile downloads for Cemu</span>
           </article>
           <article class="fact">
             <strong>Wii U</strong>

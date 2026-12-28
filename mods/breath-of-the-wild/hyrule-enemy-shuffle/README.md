@@ -6,6 +6,8 @@ An original custom profile for the community-made Breath of the Wild Randomizer.
 
 This combined ZIP contains the Hyrule Enemy Shuffle profile, setup notes, and an unmodified ZIP snapshot of the community randomizer's source code. It is **not** a ready-to-run app, a finished game-file patch, or a copy of Breath of the Wild.
 
+The included `cover.svg` is original promotional art, not a gameplay screenshot.
+
 ## Requirements
 
 - A legally obtained Wii U game dump and Cemu.
