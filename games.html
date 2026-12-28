@@ -137,7 +137,9 @@
         status.className = "game-status";
         status.textContent = game.slug === "breath-of-the-wild"
           ? "10 Cemu randomizer profile downloads"
-          : "No playable mod published yet";
+          : game.slug === "ocarina-of-time"
+            ? "10 N64 randomizer settings preset downloads"
+            : "No playable mod published yet";
 
         const link = document.createElement("a");
         link.className = "game-button";

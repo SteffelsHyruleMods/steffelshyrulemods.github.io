@@ -124,6 +124,69 @@ PROFILE_PACKS = [
     },
 ]
 
+OOT_PROFILE_PACKS = [
+    {
+        "slug": "classic-forest",
+        "name": "Classic Forest",
+        "description": "Keep the Kokiri Forest entrance gated by normal progression requirements.",
+        "settings_string": "B42JKRANFJBAAKAJAA",
+    },
+    {
+        "slug": "open-hyrule",
+        "name": "Open Hyrule",
+        "description": "Start with the forest, Kakariko gate, and Door of Time open.",
+        "settings_string": "R42JKRANFJBAAKAJAA",
+    },
+    {
+        "slug": "door-of-time-open",
+        "name": "Door of Time Open",
+        "description": "Begin with the Door of Time already open.",
+        "settings_string": "M42JKRANFJBAAKAJAA",
+    },
+    {
+        "slug": "gerudo-sprint",
+        "name": "Gerudo Sprint",
+        "description": "Use the faster Gerudo Fortress route: rescue one carpenter for the card.",
+        "settings_string": "V42JKRANFJBAAKAJAA",
+    },
+    {
+        "slug": "gerudo-freedom",
+        "name": "Gerudo Freedom",
+        "description": "Start with the Gerudo Card and fortress access already unlocked.",
+        "settings_string": "D52JKRANFJBAAKAJAA",
+    },
+    {
+        "slug": "bridge-shortcut",
+        "name": "Bridge Shortcut",
+        "description": "Use an always-open Rainbow Bridge and require no Ganon's Tower trials.",
+        "settings_string": "D8AJKRANFJBAAKAJAA",
+    },
+    {
+        "slug": "dungeon-keysanity",
+        "name": "Dungeon Key Hunt",
+        "description": "Shuffle dungeon maps, compasses, small keys, and boss keys into the general pool.",
+        "settings_string": "D42JKRAYGJBAAKAJAA",
+    },
+    {
+        "slug": "master-quest",
+        "name": "Master Quest Journey",
+        "description": "Use the Master Quest dungeon layout set.",
+        "settings_string": "D42JKRANFLBAAKAJAA",
+    },
+    {
+        "slug": "skulltula-expedition",
+        "name": "Skulltula Expedition",
+        "description": "Shuffle all Gold Skulltula token rewards into the item pool.",
+        "settings_string": "D42JKRANFKBAAKAJAA",
+    },
+    {
+        "slug": "hard-hero",
+        "name": "Hard Hero Challenge",
+        "description": "Use hard difficulty and ensure each dungeon has one major item.",
+        "settings_string": "D43JKRANFJBAAKAJAJ",
+    },
+]
+
 
 def make_cover(slug, title, label):
     digest = hashlib.sha256(slug.encode("utf-8")).digest()
@@ -265,13 +328,71 @@ The `cover.svg` file is original promotional artwork, not a screenshot from the 
             archive.writestr("cover.svg", cover)
 
 
+def build_oot_profile_packs():
+    target_root = ROOT / "mods" / "ocarina-of-time"
+    for pack in OOT_PROFILE_PACKS:
+        slug = pack["slug"]
+        name = pack["name"]
+        cover = make_cover(slug, name, "OOT N64 randomizer preset")
+        manifest = {
+            "name": name,
+            "game": "The Legend of Zelda: Ocarina of Time (Nintendo 64)",
+            "platform": "Nintendo 64 / compatible emulator",
+            "category": "Randomizer settings preset",
+            "author": "Steffel",
+            "version": "1.0.0",
+            "randomizer_version": "2.23.6 f.LUM",
+            "status": "settings preset; requires the separate randomizer and a legal ROM",
+            "playable": False,
+            "profile_file": "settings.txt",
+            "requires": [
+                "A legally obtained Ocarina of Time NTSC-U 1.0 ROM",
+                "AmazingAmpharos OoT Randomizer version 2.23.6 f.LUM or compatible",
+            ],
+        }
+        readme = f"""# {name}
+
+{pack["description"]}
+
+## What this download is
+
+This ZIP contains a settings-string preset for the Ocarina of Time Randomizer. It is not a game ROM, a finished patched game, or a standalone randomizer application. The string targets the randomizer settings format from version 2.23.6 f.LUM.
+
+## Requirements
+
+- Your own legally obtained Ocarina of Time NTSC-U 1.0 ROM.
+- The [AmazingAmpharos OoT Randomizer](https://github.com/AmazingAmpharos/OoT-Randomizer/releases), version 2.23.6 f.LUM or a compatible version.
+- A Nintendo 64 console or compatible emulator for playing the generated output.
+
+## Setup
+
+1. Extract this ZIP and open `settings.txt`.
+2. Launch the randomizer and use its **Import Settings String** control to paste the string.
+3. Select your own ROM and generate a seed. Keep the randomizer's normal logic checks enabled.
+4. Follow the randomizer's instructions to play the output. Back up your files first.
+
+No game data or randomizer source is included. `cover.svg` is original promotional artwork, not a gameplay screenshot.
+"""
+        target_dir = target_root / slug
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (COVERS / f"{slug}.svg").write_text(cover, encoding="utf-8")
+        target = target_dir / f"{slug}.zip"
+        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("README.md", readme)
+            archive.writestr("manifest.json", json.dumps(manifest, indent=2) + "\n")
+            archive.writestr("settings.txt", pack["settings_string"] + "\n")
+            archive.writestr("cover.svg", cover)
+
+
 def main():
     games = read_games()
     build_catalog_covers(games)
     build_profile_packs()
+    build_oot_profile_packs()
     print(
         f"Built {len(games)} original game illustrations and "
-        f"{len(PROFILE_PACKS)} additional BOTW profile packs."
+        f"{len(PROFILE_PACKS)} additional BOTW and "
+        f"{len(OOT_PROFILE_PACKS)} OOT randomizer preset packs."
     )
 
 

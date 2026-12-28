@@ -176,6 +176,29 @@
             `assets/mod-covers/${slug}.svg`
           );
         });
+      } else if (game.slug === "ocarina-of-time") {
+        [
+          ["classic-forest", "Classic Forest", "Keep the Kokiri Forest entrance gated by normal progression requirements."],
+          ["open-hyrule", "Open Hyrule", "Start with the forest, Kakariko gate, and Door of Time open."],
+          ["door-of-time-open", "Door of Time Open", "Begin with the Door of Time already open."],
+          ["gerudo-sprint", "Gerudo Sprint", "Rescue one carpenter to get the Gerudo Card."],
+          ["gerudo-freedom", "Gerudo Freedom", "Start with the Gerudo Card and fortress access."],
+          ["bridge-shortcut", "Bridge Shortcut", "Always-open Rainbow Bridge and no Ganon's Tower trials."],
+          ["dungeon-keysanity", "Dungeon Key Hunt", "Shuffle maps, compasses, small keys, and boss keys into the general pool."],
+          ["master-quest", "Master Quest Journey", "Use the Master Quest dungeon layout set."],
+          ["skulltula-expedition", "Skulltula Expedition", "Shuffle all Gold Skulltula token rewards into the item pool."],
+          ["hard-hero", "Hard Hero Challenge", "Hard difficulty with one major item in each dungeon."]
+        ].forEach(([slug, name, description]) => {
+          makeModCard(
+            "Ocarina of Time for N64 · randomizer preset",
+            name,
+            `${description} This settings preset requires the separate OoT Randomizer and a legal NTSC-U 1.0 ROM.`,
+            [
+              { label: `Download ${name} ZIP`, href: `mods/ocarina-of-time/${slug}/${slug}.zip`, download: `${slug}.zip`, big: true }
+            ],
+            `assets/mod-covers/${slug}.svg`
+          );
+        });
       } else {
         emptyState.hidden = false;
         const cover = document.getElementById("game-cover");
