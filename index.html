@@ -92,6 +92,16 @@
       position: relative;
       z-index: 2;
     }
+    .hero-name {
+      margin: 0 0 16px;
+      color: var(--gold-light);
+      font-family: "Cinzel", serif;
+      font-size: clamp(18px, 2.2vw, 28px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 24px rgba(212, 173, 85, 0.18);
+    }
     .eyebrow {
       display: flex;
       align-items: center;
@@ -246,6 +256,21 @@
       font-size: 25px;
     }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .card-download:hover { text-decoration: underline; }
+    .card-download.disabled {
+      color: var(--muted);
+      pointer-events: none;
+    }
 
     .about {
       border-top: 1px solid var(--line);
@@ -328,6 +353,7 @@
     </nav>
 
     <div class="hero-inner">
+      <div class="hero-name">Steffel Hyrule Mods</div>
       <div class="eyebrow">Zelda modding</div>
       <h1>New worlds.<br>Classic legends.</h1>
       <p class="hero-copy">Custom mods and fresh adventures for the games that started it all.</p>
@@ -361,6 +387,9 @@
             <span class="status">In development</span>
             <h3>Royal Hyrule</h3>
             <p>Gold and blue texture concepts for Breath of the Wild.</p>
+            <a class="card-download" href="mods/breath-of-the-wild/royal-hyrule/royal-hyrule.zip" download>
+              Download concept kit <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </article>
         <article class="card" data-game="totk">
@@ -369,6 +398,7 @@
             <span class="status">Coming soon</span>
             <h3>Skybound Armor</h3>
             <p>New character colorways for Tears of the Kingdom.</p>
+            <span class="card-download disabled">Download unavailable</span>
           </div>
         </article>
         <article class="card" data-game="classic">
@@ -377,6 +407,7 @@
             <span class="status">Coming soon</span>
             <h3>Classic Hyrule</h3>
             <p>Texture experiments inspired by the Zelda legacy.</p>
+            <span class="card-download disabled">Download unavailable</span>
           </div>
         </article>
       </div>

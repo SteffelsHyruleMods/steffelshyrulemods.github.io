@@ -13,6 +13,11 @@ In development.
 - Replace selected armor and environment textures with finished game assets.
 - Document installation instructions for supported mod platforms.
 
+## Concept kit download
+
+The Royal Hyrule ZIP includes the project manifest and an editable GIMP color palette.
+This is a development concept kit, not a complete in-game texture replacement.
+
 ## Author
 
 Steffel
