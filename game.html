@@ -154,19 +154,17 @@
       }
 
       if (game.slug === "breath-of-the-wild") {
-        makeModCard(
-          "BOTW for Cemu · randomizer profile",
-          "Hyrule Enemy Shuffle",
-          "One combined ZIP with the custom enemy-camp profile and an unmodified source snapshot of the community randomizer. The randomizer is source code, not a ready-to-run app.",
-          [
-            { label: "Download combined BOTW ZIP", href: "mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip", download: "hyrule-enemy-shuffle.zip", big: true }
-          ],
-          "assets/mod-covers/hyrule-enemy-shuffle.svg"
-        );
         [
+          ["hyrule-enemy-shuffle", "Hyrule Enemy Shuffle", "A balanced custom enemy-camp shuffle. Its combined ZIP also includes the randomizer source snapshot, which must be built before use."],
           ["dawn-patrol", "Dawn Patrol", "A gentler enemy-camp shuffle weighted toward junior enemies."],
           ["hyrule-road-mix", "Hyrule Road Mix", "A balanced mix of junior and middle-tier camp enemies."],
-          ["nightfall-challenge", "Nightfall Challenge", "A tougher camp shuffle favoring middle-tier enemies."]
+          ["nightfall-challenge", "Nightfall Challenge", "A tougher camp shuffle favoring middle-tier enemies."],
+          ["bokoblin-brigade", "Bokoblin Brigade", "A camp shuffle using only junior and middle-tier Bokoblins."],
+          ["lizalfos-ambush", "Lizalfos Ambush", "An all-Lizalfos camp shuffle weighted toward junior variants."],
+          ["moblin-strongholds", "Moblin Strongholds", "A Moblin-only camp shuffle with more junior than middle-tier variants."],
+          ["balanced-wilds", "Balanced Wilds", "An even mix of all six included Bokoblin, Lizalfos, and Moblin variants."],
+          ["scouts-trial", "Scout's Trial", "A junior-enemy-only camp shuffle across all three enemy types."],
+          ["veterans-gauntlet", "Veteran's Gauntlet", "A middle-tier-only camp shuffle across all three enemy types."]
         ].forEach(([slug, name, description]) => {
           makeModCard(
             "BOTW for Cemu · randomizer profile",

@@ -42,12 +42,12 @@ PROFILE_PACKS = [
         "name": "Hyrule Road Mix",
         "description": "A balanced mix of junior and middle-tier Bokoblin, Lizalfos, and Moblin camp enemies.",
         "weights": {
-            "bokoblin_scout": 25.0,
-            "bokoblin_veteran": 15.0,
+            "bokoblin_scout": 20.0,
+            "bokoblin_veteran": 10.0,
             "lizalfos_scout": 20.0,
-            "lizalfos_veteran": 15.0,
-            "moblin_scout": 15.0,
-            "moblin_veteran": 10.0,
+            "lizalfos_veteran": 10.0,
+            "moblin_scout": 20.0,
+            "moblin_veteran": 20.0,
         },
     },
     {
@@ -60,6 +60,66 @@ PROFILE_PACKS = [
             "lizalfos_veteran": 30.0,
             "moblin_scout": 10.0,
             "moblin_veteran": 20.0,
+        },
+    },
+    {
+        "slug": "bokoblin-brigade",
+        "name": "Bokoblin Brigade",
+        "description": "A Bokoblin-only camp shuffle with a mix of junior and middle-tier variants.",
+        "weights": {
+            "bokoblin_scout": 60.0,
+            "bokoblin_veteran": 40.0,
+        },
+    },
+    {
+        "slug": "lizalfos-ambush",
+        "name": "Lizalfos Ambush",
+        "description": "An all-Lizalfos camp shuffle, weighted toward junior variants.",
+        "weights": {
+            "lizalfos_scout": 70.0,
+            "lizalfos_veteran": 30.0,
+        },
+    },
+    {
+        "slug": "moblin-strongholds",
+        "name": "Moblin Strongholds",
+        "description": "A Moblin-only camp shuffle with more junior than middle-tier variants.",
+        "weights": {
+            "moblin_scout": 60.0,
+            "moblin_veteran": 40.0,
+        },
+    },
+    {
+        "slug": "balanced-wilds",
+        "name": "Balanced Wilds",
+        "description": "An even mix of all six included Bokoblin, Lizalfos, and Moblin variants.",
+        "weights": {
+            "bokoblin_scout": 17.0,
+            "bokoblin_veteran": 17.0,
+            "lizalfos_scout": 16.0,
+            "lizalfos_veteran": 16.0,
+            "moblin_scout": 17.0,
+            "moblin_veteran": 17.0,
+        },
+    },
+    {
+        "slug": "scouts-trial",
+        "name": "Scout's Trial",
+        "description": "A junior-enemy-only camp shuffle across Bokoblins, Lizalfos, and Moblins.",
+        "weights": {
+            "bokoblin_scout": 34.0,
+            "lizalfos_scout": 33.0,
+            "moblin_scout": 33.0,
+        },
+    },
+    {
+        "slug": "veterans-gauntlet",
+        "name": "Veteran's Gauntlet",
+        "description": "A middle-tier-only camp shuffle across Bokoblins, Lizalfos, and Moblins.",
+        "weights": {
+            "bokoblin_veteran": 34.0,
+            "lizalfos_veteran": 33.0,
+            "moblin_veteran": 33.0,
         },
     },
 ]
@@ -209,7 +269,10 @@ def main():
     games = read_games()
     build_catalog_covers(games)
     build_profile_packs()
-    print(f"Built {len(games)} original game illustrations and {len(PROFILE_PACKS)} BOTW profile packs.")
+    print(
+        f"Built {len(games)} original game illustrations and "
+        f"{len(PROFILE_PACKS)} additional BOTW profile packs."
+    )
 
 
 if __name__ == "__main__":
