@@ -274,6 +274,15 @@
       text-decoration: none;
     }
     .card-download:hover { background: var(--gold-light); text-decoration: none; }
+    .card-download.centered {
+      display: flex;
+      width: fit-content;
+      min-height: 54px;
+      margin: 18px auto 0;
+      padding: 0 22px;
+      font-size: 15px;
+    }
+    .centered-note { text-align: center; }
     .card-download.disabled {
       border-color: var(--line);
       background: transparent;
@@ -370,12 +379,12 @@
       <p class="hero-copy">Custom mods and fresh adventures for the games that started it all.</p>
       <div class="hero-actions">
         <a class="button" href="mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip" download="hyrule-enemy-shuffle.zip">
-          Download BOTW profile <span aria-hidden="true">↓</span>
+          Download BOTW bundle <span aria-hidden="true">↓</span>
         </a>
         <a class="button secondary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="#about">Meet Steffel</a>
       </div>
-      <p class="hero-note">Profile pack only; the separate randomizer app is required.</p>
+      <p class="hero-note">One ZIP with the profile and randomizer source. The app source must be built before use.</p>
     </div>
   </header>
 
@@ -400,14 +409,11 @@
           <div class="card-content">
             <span class="status">Cemu profile pack</span>
             <h3>Hyrule Enemy Shuffle</h3>
-            <p>Randomizes selected overworld camp enemies in Breath of the Wild for Wii U. Requires the separate community randomizer app.</p>
-            <a class="card-download" href="mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip" download>
-              Download profile pack <span aria-hidden="true">↓</span>
+            <p>Includes the custom profile and community randomizer source in one ZIP. The app source must be built before use.</p>
+            <a class="card-download centered" href="mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip" download="hyrule-enemy-shuffle.zip">
+              Download combined BOTW ZIP <span aria-hidden="true">↓</span>
             </a>
-            <a class="card-download" href="https://github.com/roccodev/botw-randomizer/archive/refs/heads/master.zip" target="_blank" rel="noopener noreferrer">
-              Download randomizer source ZIP <span aria-hidden="true">↓</span>
-            </a>
-            <p class="hero-note">This is source code, not an installer; it must be built before use.</p>
+            <p class="hero-note centered-note">Source code is not an installer.</p>
           </div>
         </article>
         <article class="card" data-game="botw">

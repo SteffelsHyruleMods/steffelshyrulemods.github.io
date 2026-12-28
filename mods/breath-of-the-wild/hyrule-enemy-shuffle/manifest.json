@@ -5,13 +5,15 @@
   "category": "Randomizer profile",
   "version": "0.1.0",
   "author": "Steffel",
-  "status": "profile pack",
+  "status": "combined profile and source bundle",
   "requires": [
     "A legally obtained Breath of the Wild Wii U game dump",
     "Cemu",
-    "RoccoDev's Breath of the Wild Randomizer application",
+    "RoccoDev's Breath of the Wild Randomizer source (requires build and submodules)",
     "The randomizer's DLC enemy-camp data"
   ],
   "includes_game_files": false,
-  "profile_file": "profile.json"
+  "profile_file": "profile.json",
+  "randomizer_source": "https://github.com/roccodev/botw-randomizer",
+  "randomizer_source_commit": "a8e191760deba2423a09ba8b4c12f01353f07f29"
 }

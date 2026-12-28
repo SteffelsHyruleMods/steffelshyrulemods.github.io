@@ -4,22 +4,23 @@ An original custom profile for the community-made Breath of the Wild Randomizer.
 
 ## What this download is
 
-This ZIP contains a randomizer profile and setup notes. It is **not** a standalone randomizer application, a finished game-file patch, or a copy of Breath of the Wild. You need your own legally obtained Wii U game files and the separate randomizer application.
+This combined ZIP contains the Hyrule Enemy Shuffle profile, setup notes, and an unmodified ZIP snapshot of the community randomizer's source code. It is **not** a ready-to-run app, a finished game-file patch, or a copy of Breath of the Wild.
 
 ## Requirements
 
-- The Wii U version of Breath of the Wild, set up in Cemu.
-- RoccoDev's [Breath of the Wild Randomizer](https://github.com/roccodev/botw-randomizer). The project is marked work in progress and does not provide a ready-to-run release on GitHub; its README describes building it from source.
+- A legally obtained Wii U game dump and Cemu.
+- RoccoDev's [Breath of the Wild Randomizer](https://github.com/roccodev/botw-randomizer). The included source snapshot does not contain its Git submodules; the upstream README explains how to clone recursively and build it. There is no ready-to-run release on GitHub.
 - The randomizer's DLC enemy-camp data. Its built-in `#enemycamps` location requires AOC/DLC data.
 
 ## Setup
 
 1. Download and extract this ZIP.
-2. Copy `profile.json` into the randomizer application's `RandomizerProfiles` folder.
-3. Start the randomizer, select **Hyrule Enemy Shuffle**, and generate the output using your own game files.
-4. Follow the randomizer and Cemu instructions for loading its generated `contents` files. Back up your game files first.
+2. Follow the instructions in the bundled source archive's README to obtain its submodules and build the randomizer app.
+3. Copy `profile.json` into the built application's `RandomizerProfiles` folder.
+4. Start the randomizer, select **Hyrule Enemy Shuffle**, and generate output using your own game files.
+5. Follow the randomizer and Cemu instructions for loading its generated `contents` files. Back up your game files first.
 
-The randomizer application is a separate open-source project by RoccoDev and is not included in this pack. Verify its current instructions before using it.
+The source archive is from [RoccoDev's repository](https://github.com/roccodev/botw-randomizer) and includes its GPL-3.0 license. This is a source bundle, not an instant-install randomizer.
 
 ## Compatibility
 

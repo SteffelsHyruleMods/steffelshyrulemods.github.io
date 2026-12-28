@@ -38,10 +38,10 @@
     .mod h2 { margin: 10px 0 8px; font: 700 25px/1.2 Georgia, serif; }
     .mod p { margin: 0; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+    .actions.centered { justify-content: center; }
     .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .button.big { min-height: 54px; padding: 0 22px; font-size: 15px; }
     .button:hover { background: var(--gold-light); }
-    .button.outline { border: 1px solid var(--line); background: transparent; color: var(--gold-light); }
-    .button.outline:hover { border-color: var(--gold); }
     .empty { margin: 16px 0 80px; padding: 28px; border: 1px solid var(--line); background: var(--forest); }
     .empty h2 { margin-top: 0; font: 700 25px Georgia, serif; }
     .empty p { color: var(--muted); }
@@ -105,17 +105,13 @@
       copy.textContent = description;
 
       const actions = document.createElement("div");
-      actions.className = "actions";
+      actions.className = `actions${links.length === 1 ? " centered" : ""}`;
       links.forEach((item) => {
         const link = document.createElement("a");
-        link.className = `button${item.outline ? " outline" : ""}`;
+        link.className = `button${item.big ? " big" : ""}`;
         link.href = item.href;
         link.textContent = item.label;
         if (item.download) link.setAttribute("download", item.download);
-        if (item.external) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
         actions.append(link);
       });
 
@@ -141,10 +137,9 @@
         makeModCard(
           "Cemu profile pack",
           "Hyrule Enemy Shuffle",
-          "A custom enemy-camp randomizer profile for the Wii U version. This is a profile, not a standalone app or game patch; use it with the separate community randomizer.",
+          "One combined ZIP with the custom enemy-camp profile and an unmodified source snapshot of the community randomizer. The randomizer is source code, not a ready-to-run app.",
           [
-            { label: "Download profile ZIP", href: "mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip", download: "hyrule-enemy-shuffle.zip" },
-            { label: "Download randomizer source ZIP", href: "https://github.com/roccodev/botw-randomizer/archive/refs/heads/master.zip", external: true, outline: true }
+            { label: "Download combined BOTW ZIP", href: "mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip", download: "hyrule-enemy-shuffle.zip", big: true }
           ]
         );
         makeModCard(
