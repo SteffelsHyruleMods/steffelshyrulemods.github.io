@@ -1,0 +1,19 @@
+{
+  "name": "Royal Hyrule",
+  "game": "The Legend of Zelda: Breath of the Wild",
+  "category": "Texture / visual concept",
+  "theme": "Royal gold and blue",
+  "status": "in-development",
+  "platforms": [
+    "Nintendo Switch",
+    "Wii U",
+    "PC"
+  ],
+  "features": [
+    "Royal gold and deep blue color direction",
+    "Concept art and texture palette",
+    "Mod showcase page integration"
+  ],
+  "version": "0.1.0",
+  "author": "Steffel"
+}
