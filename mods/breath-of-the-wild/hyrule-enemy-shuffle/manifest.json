@@ -1,0 +1,17 @@
+{
+  "name": "Hyrule Enemy Shuffle",
+  "game": "The Legend of Zelda: Breath of the Wild (Wii U)",
+  "platform": "Cemu",
+  "category": "Randomizer profile",
+  "version": "0.1.0",
+  "author": "Steffel",
+  "status": "profile pack",
+  "requires": [
+    "A legally obtained Breath of the Wild Wii U game dump",
+    "Cemu",
+    "RoccoDev's Breath of the Wild Randomizer application",
+    "The randomizer's DLC enemy-camp data"
+  ],
+  "includes_game_files": false,
+  "profile_file": "profile.json"
+}

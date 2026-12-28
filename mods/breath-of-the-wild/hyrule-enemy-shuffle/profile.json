@@ -1,0 +1,25 @@
+{
+  "name": "Hyrule Enemy Shuffle",
+  "description": "A lightweight overworld enemy-camp shuffle profile for Breath of the Wild on Wii U.",
+  "author": "Steffel",
+  "items": [
+    "Randomizes selected overworld enemy camps",
+    "Uses common Bokoblin, Lizalfos, and Moblin variants",
+    "Requires the Breath of the Wild Randomizer application and its DLC enemy-camp data"
+  ],
+  "lists": {
+    "hyruleShuffleEnemies": {
+      "Enemy_Bokoblin_Junior": 25.0,
+      "Enemy_Bokoblin_Middle": 15.0,
+      "Enemy_Lizalfos_Junior": 20.0,
+      "Enemy_Lizalfos_Middle": 15.0,
+      "Enemy_Moriblin_Junior": 15.0,
+      "Enemy_Moriblin_Middle": 10.0
+    }
+  },
+  "patches": {
+    "#enemycamps": {
+      "UnitConfigName": "@hyruleShuffleEnemies"
+    }
+  }
+}

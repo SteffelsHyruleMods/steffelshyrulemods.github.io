@@ -279,6 +279,7 @@
       color: var(--muted);
       pointer-events: none;
     }
+    .card-content .text-link { display: block; margin-top: 14px; }
 
     .about {
       border-top: 1px solid var(--line);
@@ -384,37 +385,39 @@
       <div class="filters" aria-label="Filter projects">
         <button class="filter active" type="button" data-filter="all">All games</button>
         <button class="filter" type="button" data-filter="botw">Breath of the Wild</button>
-        <button class="filter" type="button" data-filter="totk">Tears of the Kingdom</button>
-        <button class="filter" type="button" data-filter="classic">Classic series</button>
+        <button class="filter" type="button" data-filter="other">Other Cemu titles</button>
       </div>
 
       <div class="cards">
         <article class="card" data-game="botw">
           <div class="card-art" aria-hidden="true"></div>
           <div class="card-content">
-            <span class="status">In development</span>
+            <span class="status">Cemu profile pack</span>
+            <h3>Hyrule Enemy Shuffle</h3>
+            <p>Randomizes selected overworld camp enemies in Breath of the Wild for Wii U. Requires the separate community randomizer app.</p>
+            <a class="card-download" href="mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip" download>
+              Download profile pack <span aria-hidden="true">↓</span>
+            </a>
+            <a class="text-link" href="https://github.com/roccodev/botw-randomizer" target="_blank" rel="noopener noreferrer">Get randomizer app source →</a>
+          </div>
+        </article>
+        <article class="card" data-game="botw">
+          <div class="card-art" aria-hidden="true"></div>
+          <div class="card-content">
+            <span class="status">Visual concept kit</span>
             <h3>Royal Hyrule</h3>
-            <p>Gold and blue texture concepts for Breath of the Wild.</p>
+            <p>A gold-and-blue palette concept for Breath of the Wild. Not a game-ready texture replacement.</p>
             <a class="card-download" href="mods/breath-of-the-wild/royal-hyrule/royal-hyrule.zip" download>
               Download concept kit <span aria-hidden="true">↓</span>
             </a>
           </div>
         </article>
-        <article class="card" data-game="totk">
+        <article class="card" data-game="other">
           <div class="card-art" aria-hidden="true"></div>
           <div class="card-content">
-            <span class="status">Coming soon</span>
-            <h3>Skybound Armor</h3>
-            <p>New character colorways for Tears of the Kingdom.</p>
-            <span class="card-download disabled">Download unavailable</span>
-          </div>
-        </article>
-        <article class="card" data-game="classic">
-          <div class="card-art" aria-hidden="true"></div>
-          <div class="card-content">
-            <span class="status">Coming soon</span>
-            <h3>Classic Hyrule</h3>
-            <p>Texture experiments inspired by the Zelda legacy.</p>
+            <span class="status">Planned Cemu project</span>
+            <h3>Other Wii U Zelda titles</h3>
+            <p>Future mod ideas for titles supported by Cemu. No packs are available yet.</p>
             <span class="card-download disabled">Download unavailable</span>
           </div>
         </article>
