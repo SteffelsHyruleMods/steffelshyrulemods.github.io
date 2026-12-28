@@ -71,12 +71,6 @@
     </section>
 
     <section class="mod-list" id="mod-list" aria-label="Available mods"></section>
-    <section class="empty" id="empty-state" hidden>
-      <h2>No Steffel downloads for this game yet</h2>
-      <p>There are no published mod packs for this title right now. This page will show real downloads when they are ready.</p>
-      <a class="button" href="games.html">Browse all Zelda games</a>
-    </section>
-
     <section class="empty" id="not-found" hidden>
       <h2>Game page not found</h2>
       <p>Choose a title from the game directory.</p>
@@ -94,7 +88,6 @@
     const game = window.zeldaGames.find((item) => item.slug === slug);
     const gameInfo = document.getElementById("game-info");
     const modList = document.getElementById("mod-list");
-    const emptyState = document.getElementById("empty-state");
     const notFound = document.getElementById("not-found");
 
     function makeModCard(label, title, description, links) {
@@ -157,9 +150,21 @@
             { label: "Download concept kit ZIP", href: "mods/breath-of-the-wild/royal-hyrule/royal-hyrule.zip", download: "royal-hyrule.zip" }
           ]
         );
-      } else {
-        emptyState.hidden = false;
       }
+
+      makeModCard(
+        "Design concept — not playable",
+        `${game.title}: Steffel Mod Concept`,
+        "A short, title-specific planning brief with a visual direction and prototype checklist. This is not a playable mod, game patch, or installable asset pack.",
+        [
+          {
+            label: "Download concept brief ZIP",
+            href: `mods/concepts/${game.slug}-concept-pack.zip`,
+            download: `${game.slug}-concept-pack.zip`,
+            big: true
+          }
+        ]
+      );
     }
   </script>
 </body>
