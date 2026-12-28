@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1712">
+  <title>Zelda Game Mods | Steffel's Hyrule Mods</title>
+  <meta name="description" content="Browse downloadable Steffel Zelda mods for a game.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d4ad55' d='M32 4 60 60H4z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #09110d;
+      --forest: #0e2017;
+      --gold: #d4ad55;
+      --gold-light: #efcf82;
+      --cream: #f4f0e7;
+      --muted: #a6b1aa;
+      --line: rgba(238, 210, 145, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--cream); font: 16px/1.6 Arial, sans-serif; }
+    a { color: inherit; }
+    .shell { width: min(1000px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { min-height: 72px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 16px Georgia, serif; }
+    .mark { color: var(--gold); font-size: 24px; }
+    .top-link { color: var(--gold-light); font-weight: 700; text-decoration: none; }
+    .top-link:hover { text-decoration: underline; }
+    .intro { padding: 78px 0 35px; }
+    .kicker { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 9px 0 12px; font: 700 clamp(38px, 6vw, 64px)/1.08 Georgia, serif; }
+    .platforms, .note { color: var(--muted); }
+    .note { max-width: 760px; padding: 14px 16px; border-left: 3px solid var(--gold); background: rgba(14, 32, 23, .72); }
+    .mod-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 14px 0 80px; }
+    .mod { min-height: 250px; display: flex; flex-direction: column; padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(23, 54, 41, .68), rgba(12, 25, 18, .94)); }
+    .mod-label { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .mod h2 { margin: 10px 0 8px; font: 700 25px/1.2 Georgia, serif; }
+    .mod p { margin: 0; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+    .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .button:hover { background: var(--gold-light); }
+    .button.outline { border: 1px solid var(--line); background: transparent; color: var(--gold-light); }
+    .button.outline:hover { border-color: var(--gold); }
+    .empty { margin: 16px 0 80px; padding: 28px; border: 1px solid var(--line); background: var(--forest); }
+    .empty h2 { margin-top: 0; font: 700 25px Georgia, serif; }
+    .empty p { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 13px; }
+    @media (max-width: 520px) { .shell { width: calc(100% - 28px); } .intro { padding-top: 50px; } }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">▲</span> Steffel Hyrule Mods</a>
+    <a class="top-link" href="games.html">All Zelda games</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro" id="game-info" hidden>
+      <span class="kicker">Game mod page</span>
+      <h1 id="game-title"></h1>
+      <p class="platforms" id="game-platforms"></p>
+      <p class="note" id="game-note" hidden></p>
+    </section>
+
+    <section class="mod-list" id="mod-list" aria-label="Available mods"></section>
+    <section class="empty" id="empty-state" hidden>
+      <h2>No Steffel downloads for this game yet</h2>
+      <p>There are no published mod packs for this title right now. This page will show real downloads when they are ready.</p>
+      <a class="button" href="games.html">Browse all Zelda games</a>
+    </section>
+
+    <section class="empty" id="not-found" hidden>
+      <h2>Game page not found</h2>
+      <p>Choose a title from the game directory.</p>
+      <a class="button" href="games.html">Browse all Zelda games</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Fan-made mod catalog. No original game files are included in these downloads.</div>
+  </footer>
+
+  <script src="games-data.js"></script>
+  <script>
+    const slug = new URLSearchParams(window.location.search).get("game");
+    const game = window.zeldaGames.find((item) => item.slug === slug);
+    const gameInfo = document.getElementById("game-info");
+    const modList = document.getElementById("mod-list");
+    const emptyState = document.getElementById("empty-state");
+    const notFound = document.getElementById("not-found");
+
+    function makeModCard(label, title, description, links) {
+      const card = document.createElement("article");
+      card.className = "mod";
+
+      const modLabel = document.createElement("span");
+      modLabel.className = "mod-label";
+      modLabel.textContent = label;
+
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+
+      const copy = document.createElement("p");
+      copy.textContent = description;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      links.forEach((item) => {
+        const link = document.createElement("a");
+        link.className = `button${item.outline ? " outline" : ""}`;
+        link.href = item.href;
+        link.textContent = item.label;
+        if (item.download) link.setAttribute("download", item.download);
+        if (item.external) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        actions.append(link);
+      });
+
+      card.append(modLabel, heading, copy, actions);
+      modList.append(card);
+    }
+
+    if (!game) {
+      notFound.hidden = false;
+    } else {
+      gameInfo.hidden = false;
+      document.title = `${game.title} Mods | Steffel's Hyrule Mods`;
+      document.getElementById("game-title").textContent = game.title;
+      document.getElementById("game-platforms").textContent = `Platforms: ${game.platforms}`;
+
+      const note = document.getElementById("game-note");
+      if (game.note) {
+        note.textContent = game.note;
+        note.hidden = false;
+      }
+
+      if (game.slug === "breath-of-the-wild") {
+        makeModCard(
+          "Cemu profile pack",
+          "Hyrule Enemy Shuffle",
+          "A custom enemy-camp randomizer profile for the Wii U version. This is a profile, not a standalone app or game patch; use it with the separate community randomizer.",
+          [
+            { label: "Download profile ZIP", href: "mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip", download: "hyrule-enemy-shuffle.zip" },
+            { label: "Download randomizer source ZIP", href: "https://github.com/roccodev/botw-randomizer/archive/refs/heads/master.zip", external: true, outline: true }
+          ]
+        );
+        makeModCard(
+          "Visual concept kit",
+          "Royal Hyrule",
+          "A gold-and-blue texture palette concept. This download is not a finished, game-ready texture replacement.",
+          [
+            { label: "Download concept kit ZIP", href: "mods/breath-of-the-wild/royal-hyrule/royal-hyrule.zip", download: "royal-hyrule.zip" }
+          ]
+        );
+      } else {
+        emptyState.hidden = false;
+      }
+    }
+  </script>
+</body>
+</html>
