@@ -136,6 +136,7 @@
       font-size: 18px;
     }
     .hero-actions { display: flex; gap: 12px; }
+    .hero-note { margin: 14px 0 0; color: rgba(244, 240, 231, 0.62); font-size: 12px; }
     .button {
       min-height: 48px;
       display: inline-flex;
@@ -335,7 +336,7 @@
       .brand-mark { width: 30px; height: 30px; }
       .nav-links a { font-size: 13px; }
       .nav-links a:nth-child(2) { display: none; }
-      .hero-actions { align-items: stretch; flex-direction: column; width: 190px; }
+      .hero-actions { align-items: stretch; flex-direction: column; width: min(250px, 100%); }
       .hero-copy { font-size: 16px; }
       .section-head { align-items: start; flex-direction: column; }
       footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; }
@@ -367,9 +368,13 @@
       <h1>New worlds.<br>Classic legends.</h1>
       <p class="hero-copy">Custom mods and fresh adventures for the games that started it all.</p>
       <div class="hero-actions">
-        <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="button" href="mods/breath-of-the-wild/hyrule-enemy-shuffle/hyrule-enemy-shuffle.zip" download="hyrule-enemy-shuffle.zip">
+          Download BOTW profile <span aria-hidden="true">↓</span>
+        </a>
+        <a class="button secondary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="#about">Meet Steffel</a>
       </div>
+      <p class="hero-note">Profile pack only; the separate randomizer app is required.</p>
     </div>
   </header>
 
